@@ -1,0 +1,829 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>六大板块 · 点亮乡野</title>
+  <meta name="description" content="点亮乡野六大板块业务:融媒体、产融、品牌、农商、文旅、医·养,一体协同,贯穿乡村振兴全链条。" />
+  <style>
+/* ============================================================
+   点亮乡野官网 · 共享样式
+   设计方向:editorial-monocle(纸感暖白 + 衬线标题 + 党建红点缀)
+   ============================================================ */
+
+/* --- tokens ------------------------------------------------- */
+:root {
+  --bg:      oklch(98% 0.004 95);
+  --surface: oklch(100% 0.002 95);
+  --fg:      oklch(20% 0.018 70);
+  --muted:   oklch(48% 0.012 70);
+  --border:  oklch(90% 0.006 95);
+  --accent:  oklch(52% 0.10 28);
+
+  --accent-soft: color-mix(in oklch, var(--accent) 12%, transparent);
+  --accent-deep: color-mix(in oklch, var(--accent) 76%, var(--fg));
+  --fg-soft:     color-mix(in oklch, var(--fg) 6%, transparent);
+  --ink-overlay: color-mix(in oklch, var(--fg) 54%, transparent);
+
+  /* 业务板块图标配色(源自品牌 logo 的绿与党建红) */
+  --brand-green: oklch(58% 0.12 150);
+  --brand-green-soft: color-mix(in oklch, var(--brand-green) 14%, transparent);
+  --brand-red: oklch(50% 0.11 28);
+  --brand-red-soft: color-mix(in oklch, var(--brand-red) 14%, transparent);
+
+  --font-display: 'Helvetica Neue Light', -apple-system, 'PingFang SC', 'Microsoft YaHei Light', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+  --font-body:    -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', system-ui, sans-serif;
+  --font-mono:    ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+
+  --fs-h1: clamp(40px, 5.6vw, 72px);
+  --fs-h2: clamp(28px, 3.6vw, 44px);
+  --fs-h3: 21px;
+  --fs-lead: 18px;
+  --fs-body: 16px;
+  --fs-meta: 13px;
+
+  --gap-xs: 8px;
+  --gap-sm: 12px;
+  --gap-md: 20px;
+  --gap-lg: 32px;
+  --gap-xl: 56px;
+  --gap-2xl: 96px;
+  --container: 1160px;
+  --gutter: 32px;
+
+  --radius: 8px;
+  --nav-h: 62px;
+}
+
+/* --- reset & base ------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.68;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--accent); }
+button { font: inherit; cursor: pointer; }
+p { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
+
+/* --- layout primitives -------------------------------------- */
+.container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section { padding-block: clamp(52px, 8vw, var(--gap-2xl)); }
+.section + .section { border-top: 1px solid var(--border); }
+.stack { display: flex; flex-direction: column; }
+.stack > * + * { margin-top: var(--gap-md); }
+.row { display: flex; align-items: center; gap: var(--gap-md); }
+.row-between { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-md); flex-wrap: wrap; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap-lg); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-lg); }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap-md); }
+.grid-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: var(--gap-xl); align-items: start; }
+.grid-1-2 { display: grid; grid-template-columns: 1fr 2fr; gap: var(--gap-xl); align-items: start; }
+@media (max-width: 920px) {
+  .grid-2, .grid-3, .grid-4, .grid-2-1, .grid-1-2 { grid-template-columns: 1fr; }
+}
+
+/* --- type (CJK: 行高 1.3+, 字距 0) --------------------------- */
+.h1, h1 { font-family: var(--font-display); font-size: var(--fs-h1); font-weight: 300; line-height: 1.3; letter-spacing: 0.03em; margin: 0; }
+.h2, h2 { font-family: var(--font-display); font-size: var(--fs-h2); font-weight: 300; line-height: 1.3; letter-spacing: 0.03em; margin: 0; }
+.h3, h3 { font-family: var(--font-display); font-size: var(--fs-h3); font-weight: 400; line-height: 1.35; letter-spacing: 0.015em; margin: 0; }
+.lead { font-size: var(--fs-lead); line-height: 1.7; color: var(--muted); max-width: 62ch; margin: 0; }
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 var(--gap-md);
+}
+.meta { font-family: var(--font-mono); font-size: var(--fs-meta); color: var(--muted); letter-spacing: 0.02em; }
+.num  { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* --- chrome: nav + footer ----------------------------------- */
+.topnav {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in oklch, var(--bg) 90%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.topnav-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--gap-md); padding-block: 13px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; }
+.brand-logo { display: block; height: 76px; width: auto; max-width: 100%; }
+.pagefoot .brand-logo { height: auto; max-width: 100%; }
+@media (max-width: 1100px) { .brand-logo { height: 60px; } }
+@media (max-width: 920px) { .brand-logo { height: 58px; } }
+.brand-name { font-family: var(--font-display); font-size: 19px; font-weight: 500; letter-spacing: 0; line-height: 1.2; }
+.brand-name small { display: block; font-family: var(--font-body); font-size: 10px; letter-spacing: 0.18em; color: var(--muted); text-transform: uppercase; }
+.topnav nav { display: flex; gap: 26px; align-items: center; }
+.topnav nav a { font-size: 15px; color: var(--muted); padding: 6px 2px; border-bottom: 2px solid transparent; }
+.topnav nav a:hover { color: var(--fg); border-bottom-color: var(--border); }
+.topnav nav a.active { color: var(--fg); border-bottom-color: var(--accent); }
+.nav-toggle {
+  display: none; align-items: center; justify-content: center;
+  background: none; border: 1px solid var(--border); border-radius: var(--radius);
+  width: 44px; height: 44px; padding: 0; color: var(--fg);
+}
+.nav-toggle svg { width: 20px; height: 20px; }
+
+.pagefoot {
+  padding-block: var(--gap-xl);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: var(--gap-lg); padding-bottom: var(--gap-lg); border-bottom: 1px solid var(--border); margin-bottom: var(--gap-md); }
+.foot-grid h4 { font-family: var(--font-body); font-size: 13px; font-weight: 500; letter-spacing: 0.06em; color: var(--fg); margin: 0 0 14px; }
+.foot-grid ul { list-style: none; margin: 0; padding: 0; }
+.foot-grid li { margin-bottom: 9px; }
+.foot-grid a:hover { color: var(--accent); }
+.foot-bottom { display: flex; justify-content: space-between; gap: var(--gap-md); flex-wrap: wrap; }
+@media (max-width: 920px) {
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .topnav nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    padding: 8px var(--gutter) 16px;
+  }
+  .topnav nav.open { display: flex; }
+  .topnav nav a { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .topnav nav a.active { border-bottom-color: var(--accent); }
+  .nav-toggle { display: inline-flex; }
+  .topnav .btn-primary { display: none; }
+}
+
+/* --- buttons ------------------------------------------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 13px 24px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font-size: 15px; font-weight: 500; letter-spacing: 0.02em;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.05s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+.btn-primary:hover { background: var(--accent-deep); color: var(--surface); border-color: var(--accent-deep); }
+.btn-secondary { background: transparent; color: var(--fg); border-color: var(--border); }
+.btn-secondary:hover { border-color: var(--fg); color: var(--fg); }
+.btn-ghost { background: transparent; color: var(--fg); border-color: transparent; padding-inline: 6px; }
+.btn-ghost:hover { color: var(--accent); }
+.btn-onphoto { background: var(--surface); color: var(--fg); border-color: transparent; }
+.btn-onphoto:hover { background: var(--bg); color: var(--accent); }
+.btn-arrow::after { content: '→'; transition: transform 0.15s ease; font-weight: 400; }
+.btn-arrow:hover::after { transform: translateX(3px); }
+.btn-xl { padding: 16px 30px; font-size: 16px; }
+
+/* --- hero (home, full-bleed photo) --------------------------- */
+.hero-photo {
+  position: relative;
+  min-height: 82vh;
+  display: grid; place-items: center;
+  text-align: center;
+  background-size: cover; background-position: center;
+  color: var(--surface);
+}
+.hero-photo::before { content: ''; position: absolute; inset: 0; background: var(--ink-overlay); }
+.hero-photo::after { content: ''; position: absolute; inset: auto 0 0 0; height: 140px; background: linear-gradient(180deg, transparent, var(--bg)); }
+.hero-photo > .container { position: relative; z-index: 1; max-width: 860px; }
+.hero-photo .eyebrow { color: color-mix(in oklch, var(--surface) 78%, transparent); margin-bottom: 18px; }
+.hero-photo h1 { color: var(--surface); margin-bottom: 22px; }
+.hero-photo .lead { color: color-mix(in oklch, var(--surface) 86%, transparent); margin-inline: auto; margin-bottom: 34px; }
+.hero-cta { display: inline-flex; gap: var(--gap-sm); flex-wrap: wrap; justify-content: center; }
+.hero-strip {
+  position: relative; z-index: 2; margin-top: -1px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.hero-strip .container { display: flex; align-items: center; gap: var(--gap-xl); padding-block: 22px; flex-wrap: wrap; }
+.hero-strip .eyebrow { margin: 0; flex: none; }
+.hero-strip ul { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; flex-wrap: wrap; }
+.hero-strip li { font-size: 14px; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; }
+.hero-strip li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--muted); }
+
+/* --- page hero (sub pages) ----------------------------------- */
+.page-hero {
+  position: relative;
+  padding-block: clamp(60px, 9vw, 116px);
+  background-size: cover; background-position: center;
+  color: var(--surface);
+}
+.page-hero::before { content: ''; position: absolute; inset: 0; background: var(--ink-overlay); }
+.page-hero > .container { position: relative; z-index: 1; }
+.breadcrumb { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: color-mix(in oklch, var(--surface) 72%, transparent); margin: 0 0 18px; }
+.breadcrumb a:hover { color: var(--surface); text-decoration: underline; }
+.page-hero h1 { color: var(--surface); max-width: 22ch; }
+.page-hero .lead { color: color-mix(in oklch, var(--surface) 84%, transparent); margin-top: 18px; }
+
+/* --- split / media ------------------------------------------- */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-2xl); align-items: center; }
+.split.flip > :first-child { order: 2; }
+.media-frame {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  line-height: 0;
+}
+.media-frame img { width: 100%; height: 100%; object-fit: cover; }
+.media-16-9 { aspect-ratio: 16 / 9; }
+.media-3-4 { aspect-ratio: 3 / 4; }
+.media-4-3 { aspect-ratio: 4 / 3; }
+@media (max-width: 920px) { .split { grid-template-columns: 1fr; gap: var(--gap-lg); } .split.flip > :first-child { order: 0; } }
+
+/* --- 业务板块 (varied layouts) ------------------------------- */
+.board-head { border-top: 1px solid var(--fg); padding-top: 14px; margin-bottom: 30px; }
+.board-head .eyebrow { margin-bottom: 12px; }
+.board-list { list-style: none; margin: 18px 0 22px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 26px; }
+.board-list li { position: relative; padding-left: 16px; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.board-list li::before { content: ''; position: absolute; left: 0; top: 0.74em; width: 7px; height: 1px; background: var(--muted); }
+.board-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 920px) { .board-list { grid-template-columns: 1fr; } }
+
+/* 横幅式板块:整幅图 + 下方双栏 */
+.board-banner { }
+.board-banner .media-frame { margin-bottom: 34px; }
+.board-banner .media-frame img { aspect-ratio: 16 / 9; }
+.board-banner-body { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-xl); align-items: start; }
+.board-banner-body .board-list { grid-template-columns: 1fr; }
+@media (max-width: 920px) { .board-banner-body { grid-template-columns: 1fr; } }
+
+/* 图片卡板块:图在上,内容在下 */
+.board-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.board-panel .media-frame { border: 0; border-radius: 0; }
+.board-panel .media-frame img { aspect-ratio: 16 / 9; }
+.board-panel-body { padding: 30px 32px 32px; }
+
+/* --- cards / surface ----------------------------------------- */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; }
+.card-flat { background: transparent; border: 0; padding: 0; }
+.card-rule { background: transparent; border: 0; border-top: 1px solid var(--fg); padding: 24px 0 0; border-radius: 0; }
+
+/* --- board card (业务板块) ----------------------------------- */
+.board-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; transition: border-color 0.15s ease; }
+.board-card .media-frame { border: 0; border-radius: 0; }
+.board-card .media-frame img { aspect-ratio: 16 / 9; transition: transform 0.3s ease; }
+.board-card-body { padding: 24px 26px 26px; display: flex; flex-direction: column; flex: 1; }
+.board-card h3 { margin-bottom: 8px; }
+.board-card h3 .board-index { font-family: var(--font-mono); font-size: 12px; color: var(--muted); display: block; letter-spacing: 0.1em; margin-bottom: 6px; }
+.board-card p { color: var(--muted); font-size: 15px; margin: 0 0 16px; }
+.board-card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.board-card:hover { border-color: color-mix(in oklch, var(--muted) 40%, var(--border)); }
+.board-card:hover .media-frame img { transform: scale(1.03); }
+
+/* --- feature cell -------------------------------------------- */
+.feature .feature-mark {
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--fg);
+  margin-bottom: var(--gap-md);
+}
+.feature .feature-mark svg { width: 19px; height: 19px; }
+.feature h3 { margin-bottom: 6px; }
+.feature p { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* --- stat ----------------------------------------------------- */
+.stat { border-top: 1px solid var(--border); padding-top: 22px; }
+.stat .stat-num { font-family: var(--font-display); font-size: clamp(44px, 5vw, 68px); line-height: 1; letter-spacing: -0.02em; color: var(--fg); font-weight: 300; }
+.stat .stat-num .stat-unit { font-size: 0.45em; color: var(--muted); letter-spacing: 0; }
+.stat .stat-label { color: var(--muted); font-size: 14px; margin-top: 10px; max-width: 30ch; line-height: 1.6; }
+
+/* --- quote ---------------------------------------------------- */
+.quote { font-family: var(--font-display); font-size: clamp(24px, 2.8vw, 34px); line-height: 1.42; letter-spacing: 0; max-width: 30ch; }
+.quote-author { color: var(--muted); font-size: 14px; margin-top: var(--gap-md); }
+.quote-mark { font-family: var(--font-display); font-size: 150px; line-height: 0.7; color: var(--muted); opacity: 0.22; margin-bottom: -30px; user-select: none; }
+
+/* --- pill / tag ----------------------------------------------- */
+.tag {
+  display: inline-flex; align-items: center;
+  padding: 5px 12px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12.5px;
+}
+.tag-dark { background: var(--fg); color: var(--surface); border-color: var(--fg); }
+
+/* --- case gallery --------------------------------------------- */
+.gallery-card { position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); background: var(--surface); transition: border-color 0.15s ease; }
+.gallery-card img { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; transition: transform 0.3s ease; }
+.gallery-card-body { padding: 18px 20px 20px; }
+.gallery-card-body h3 { font-size: 18px; margin-bottom: 6px; }
+.gallery-card-body p { color: var(--muted); font-size: 13.5px; margin: 0; line-height: 1.6; }
+.gallery-card:hover { border-color: color-mix(in oklch, var(--muted) 40%, var(--border)); }
+.gallery-card:hover img { transform: scale(1.03); }
+.card-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+
+/* 跨页案例引导条 */
+.more-cases-bar { display: flex; align-items: center; gap: 32px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+.more-cases-media { flex: 0 0 260px; border-radius: var(--radius); overflow: hidden; }
+.more-cases-media img { aspect-ratio: 4 / 3; width: 100%; object-fit: cover; }
+.more-cases-body { flex: 1; min-width: 0; }
+.more-cases-body .eyebrow { margin-bottom: 10px; }
+.more-cases-body .lead { margin: 12px 0 20px; }
+@media (max-width: 720px) {
+  .more-cases-bar { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .more-cases-media { flex-basis: auto; width: 100%; }
+}
+
+/* 案例板块「更多」占位卡(补齐网格末行) */.card-more { display: flex; align-items: center; justify-content: center; min-height: 280px; border-style: dashed; background: transparent; }
+.card-more a { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; color: var(--muted); padding: 24px; }
+.card-more .more-mark { width: 46px; height: 46px; border: 1px solid var(--border); border-radius: 50%; display: grid; place-items: center; color: var(--fg); transition: border-color 0.15s ease; }
+.card-more .more-mark svg { width: 20px; height: 20px; }
+.card-more .more-text { font-size: 14px; line-height: 1.7; }
+.card-more:hover { border-color: color-mix(in oklch, var(--muted) 45%, var(--border)); }
+.card-more:hover a { color: var(--fg); }
+.card-more:hover .more-mark { border-color: color-mix(in oklch, var(--muted) 60%, var(--border)); }
+@media (max-width: 920px) { .card-more { min-height: 180px; } }
+
+/* --- 服务能力面板(点亮时代) -------------------------------- */
+.service-panel { border-top: 1px solid var(--border); padding: 26px 0 6px; background: transparent; border-radius: 0; }
+.service-panel > h3 { display: flex; align-items: baseline; gap: 12px; font-size: 20px; margin-bottom: 4px; }
+.service-panel .svc-no { font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: 0.12em; }
+.service-list { list-style: none; margin: 14px 0 0; padding: 0; }
+.service-list li { padding: 12px 0; border-top: 1px solid var(--border); }
+.service-list li:first-child { border-top: 0; }
+.service-list .svc-name { font-size: 15px; font-weight: 400; display: block; margin-bottom: 2px; }
+.service-list .svc-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 0; }
+@media (max-width: 920px) { .service-panel { padding: 22px 20px; } }
+
+/* --- 董事长履历(分类职务清单) ------------------------------ */
+.chairman-grid { display: grid; grid-template-columns: 360px 1fr; gap: var(--gap-2xl); align-items: start; }
+.chairman-hd { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 30px; }
+.chairman-hd h2 { font-size: clamp(34px, 4vw, 52px); }
+.chairman-hd .meta { margin-top: 8px; }
+.chairman-hd .lead { margin: 18px 0 0; }
+.role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; }
+.role-group { min-width: 0; }
+.role-cat {
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em;
+  color: var(--muted); text-transform: uppercase;
+  border-top: 1px solid var(--fg); padding-top: 12px; margin: 0 0 2px;
+}
+.role-list { list-style: none; margin: 0; padding: 0; }
+.role-list li { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.role-list li:last-child { border-bottom: 0; }
+.role-org { display: block; font-size: 14.5px; font-weight: 400; line-height: 1.5; }
+.role-pos { display: block; font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); letter-spacing: 0.03em; line-height: 1.55; margin-top: 3px; }
+.nobr { white-space: nowrap; }
+@media (max-width: 920px) {
+  .chairman-grid { grid-template-columns: 1fr; gap: var(--gap-lg); }
+  .role-grid { grid-template-columns: 1fr; gap: 22px; }
+}
+
+/* --- 团队头像 ------------------------------------------------ */
+.avatar {
+  width: 96px; height: 122px;
+  border-radius: var(--radius);
+  object-fit: cover;
+  object-position: top center;
+  border: 1px solid var(--border);
+  flex: none;
+}
+.person-card { display: flex; gap: 24px; border-top: 1px solid var(--border); padding: 26px 6px 30px; align-items: flex-start; }
+.person-card .person-body { min-width: 0; }
+.chairman-avatar {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.chairman-avatar img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; }
+
+.person-card .role { font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: 0.08em; display: block; margin-bottom: 8px; }
+.person-card h3 { font-size: 22px; margin-bottom: 6px; }
+.person-card .en { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 12px; display: block; }
+.person-card p { color: var(--muted); font-size: 14.5px; margin: 0; line-height: 1.75; }
+@media (max-width: 640px) {
+  .avatar { width: 72px; height: 72px; }
+  .person-card { gap: 16px; padding-inline: 0; }
+}
+
+/* --- form ----------------------------------------------------- */
+.field { display: flex; flex-direction: column; gap: 7px; }
+.field label { font-size: 13px; color: var(--muted); }
+.field label .req { color: var(--accent); }
+.input, .textarea, .select {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 15px;
+  transition: border-color 0.15s ease;
+}
+.input:focus, .textarea:focus, .select:focus {
+  outline: 2px solid var(--accent-soft);
+  border-color: var(--accent);
+}
+.input:hover, .textarea:hover { border-color: color-mix(in oklch, var(--muted) 45%, var(--border)); }
+.textarea { min-height: 120px; resize: vertical; line-height: 1.6; }
+.form-note { font-size: 12.5px; color: var(--muted); }
+
+/* --- log row (动态列表) --------------------------------------- */
+.log-row { display: grid; grid-template-columns: 130px 1fr 110px; gap: var(--gap-lg); padding: 22px 0; border-top: 1px solid var(--border); align-items: baseline; }
+.log-row h3 { font-size: 19px; margin-bottom: 4px; }
+.log-row h3 a:hover { color: var(--accent); }
+.log-row p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+.log-row .pull { text-align: right; }
+@media (max-width: 920px) {
+  .log-row { grid-template-columns: 1fr; gap: 8px; }
+  .log-row .pull { text-align: left; }
+}
+
+/* --- ds-table ------------------------------------------------- */
+.ds-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.ds-table th, .ds-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+.ds-table th { color: var(--muted); font-weight: 500; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; }
+
+/* --- tag cloud (资源) ----------------------------------------- */
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 10px; }
+.tag-cloud .tag { font-size: 14px; padding: 7px 15px; }
+
+/* --- section helpers ------------------------------------------ */
+.section-head { margin-bottom: 48px; }
+.section-head .eyebrow { margin-bottom: var(--gap-sm); }
+.section-head p.lead { margin-top: 14px; }
+.rule { border: 0; border-top: 1px solid var(--border); margin: 0; }
+.center { text-align: center; }
+.center .lead { margin-inline: auto; }
+.cta-strip { text-align: center; }
+.cta-strip .container { max-width: 640px; }
+.cta-strip h2 { margin-bottom: 18px; }
+.cta-strip .lead { margin: 0 auto 34px; }
+
+.badge {
+  display: inline-block; padding: 6px 14px; border-radius: 999px;
+  background: var(--fg); color: var(--surface);
+  font-size: 12px; letter-spacing: 0.08em; font-weight: 400;
+}
+
+.kv { display: grid; grid-template-columns: 110px 1fr; gap: 8px 18px; font-size: 15px; }
+.kv dt { color: var(--muted); font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.04em; padding-top: 2px; }
+.kv dd { margin: 0; line-height: 1.65; }
+
+/* --- reduced motion ------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+</style>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+</head>
+<body>
+
+  <header class="topnav" data-od-id="topnav">
+    <div class="container topnav-inner">
+      <a class="brand" href="index.html" aria-label="点亮乡野首页"><img class="brand-logo" src="assets/img/logo-lockup.svg" alt="点亮乡野" /></a>
+      <nav aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="about.html">关于我们</a>
+        <a href="business.html" class="active">业务板块</a>
+        <a href="cases.html">代表案例</a>
+        <a href="team.html">核心团队</a>
+        <a href="news.html">动态</a>
+        <a href="contact.html">联系</a>
+      </nav>
+      <a class="btn btn-primary" href="contact.html">商务合作</a>
+      <button class="nav-toggle" aria-label="展开菜单" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="content">
+
+    <section class="page-hero" data-od-id="page-hero" style="background-image: url('assets/img/hero-business.jpg');">
+      <div class="container">
+        <p class="breadcrumb"><a href="index.html">首页</a> / 业务板块</p>
+        <p class="eyebrow">党建赋能 · 科技兴农</p>
+        <h1>六大板块,一体协同</h1>
+        <p class="lead">融媒体与品牌构筑公信力,产融引入产业,农商链接市场,文旅激活体验,医·养守护民生。</p>
+      </div>
+    </section>
+
+    <!-- ── 01 融媒体 · 分栏 ── -->
+    <section class="section" data-od-id="board-rongmeiti" id="rongmeiti">
+      <div class="container">
+        <header class="board-head">
+          <p class="eyebrow">板块 01 · 融媒体</p>
+        </header>
+        <div class="split">
+          <div>
+            <h2>党媒 + 新媒体,构筑政企公信力</h2>
+            <p class="lead" style="margin: 18px 0 26px;">以党媒为主导,整合各级媒体与新媒体矩阵,为政府与企业提供党建宣传、栏目运营与全媒体传播服务。</p>
+            <ul class="board-list">
+              <li>政企党建顾问与党建工程建设</li>
+              <li>广东电视台《品牌观察》《点亮品牌》栏目出品运营</li>
+              <li>人民日报《新安全》杂志、《"百千万工程"广东实践》丛书宣传推广</li>
+              <li>抖音、视频号、快手等多平台新媒体策划运营与直播培训</li>
+            </ul>
+            <div class="board-tags"><span class="tag">党刊《小康》杂志合作</span><span class="tag">南方财经全媒体集团</span><span class="tag">凤凰网络电视台南方台</span></div>
+          </div>
+          <div class="media-frame media-16-9"><img src="assets/img/b-rongmeiti.jpg" alt="融媒体演播厅" loading="lazy" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 02 产融 · 横幅 ── -->
+    <section class="section" data-od-id="board-chanrong" id="chanrong">
+      <div class="container">
+        <header class="board-head">
+          <p class="eyebrow">板块 02 · 产融</p>
+        </header>
+        <div class="board-banner">
+          <div class="media-frame"><img src="assets/img/b-chanrong.jpg" alt="现代产业园区" loading="lazy" /></div>
+          <div class="board-banner-body">
+            <div>
+              <h2>招商引资与产业规划,为县域注入产业活水</h2>
+              <p class="lead" style="margin-top: 16px;">依托政企资源与产业洞察,为地方引入龙头企业、规划产业园区,打通资本、土地与市场。</p>
+            </div>
+            <div>
+              <ul class="board-list" style="margin-top: 0;">
+                <li>政企招商引资顾问与全产业规划策划服务</li>
+                <li>产业园建设与运营、数字智慧农业项目</li>
+                <li>投融资、资产包服务,金融保险服务</li>
+                <li>法律及知识产权咨询服务</li>
+              </ul>
+              <div class="board-tags"><span class="tag">甘澳好食品 30 亿产业园</span><span class="tag">陈田汇产业园 10 年规划</span><span class="tag">隆林县招商顾问</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 03 品牌 · 图片卡 ── -->
+    <section class="section" data-od-id="board-pinpai" id="pinpai">
+      <div class="container">
+        <header class="board-head">
+          <p class="eyebrow">板块 03 · 品牌</p>
+        </header>
+        <div class="board-panel">
+          <div class="media-frame"><img src="assets/img/b-pinpai.jpg" alt="品牌设计工作台" loading="lazy" /></div>
+          <div class="board-panel-body">
+            <h2>品牌塑造与大型会务,让声量落地为影响力</h2>
+            <p class="lead" style="margin: 16px 0 24px;">围绕国字号品牌打造、品牌全案设计与大型会务活动,为政企持续积累品牌公信力与影响力。</p>
+            <ul class="board-list">
+              <li>品牌定位、商业策划、VI 设计与产品设计全案</li>
+              <li>国字号品牌打造、政企品牌建设与推广</li>
+              <li>城市 IP 品牌塑造、重点项目前置方案</li>
+              <li>国家级赛事与大型活动策划执行</li>
+            </ul>
+            <div class="board-tags"><span class="tag">第 17 届全国青少年体育舞蹈锦标赛</span><span class="tag">茶颜悦色 · 知乎茶也</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 04 农商 · 分栏(图左) ── -->
+    <section class="section" data-od-id="board-nongshang" id="nongshang">
+      <div class="container">
+        <header class="board-head">
+          <p class="eyebrow">板块 04 · 农商</p>
+        </header>
+        <div class="split flip">
+          <div>
+            <h2>产品 + 膳食供应链,让好货走出深山</h2>
+            <p class="lead" style="margin: 18px 0 26px;">搭建从地头到餐桌的供应链,以慈善公益与直播电商双轮驱动,推动乡村振兴产品出村入城出海。</p>
+            <ul class="board-list">
+              <li>农产品和膳食供应链、集团团购与公益扶贫销售</li>
+              <li>「数商兴农」直播电商,农产品包装加工与预制菜</li>
+              <li>粤港澳大湾区「菜篮子」工程协同</li>
+              <li>地理标志产品出村进城,助力地标品牌建设</li>
+            </ul>
+            <div class="board-tags"><span class="tag">点亮裕丰膳食供应链</span><span class="tag">点亮万村</span><span class="tag">连山金爵生态米</span></div>
+          </div>
+          <div class="media-frame media-16-9"><img src="assets/img/b-nongshang.jpg" alt="乡村农产品丰收" loading="lazy" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 05 文旅 · 横幅 ── -->
+    <section class="section" data-od-id="board-wenlu" id="wenlu">
+      <div class="container">
+        <header class="board-head">
+          <p class="eyebrow">板块 05 · 文旅</p>
+        </header>
+        <div class="board-banner">
+          <div class="media-frame"><img src="assets/img/b-wenlu.jpg" alt="乡村旅游民宿与梯田" loading="lazy" /></div>
+          <div class="board-banner-body">
+            <div>
+              <h2>做精做优乡村休闲旅游,促进农文旅融合</h2>
+              <p class="lead" style="margin-top: 16px;">发挥乡村休闲旅游的连接点作用,培育乡村文化产品与休闲体验,让流量转化为村域收益。</p>
+            </div>
+            <div>
+              <ul class="board-list" style="margin-top: 0;">
+                <li>乡村休闲旅游精品线路运营与景区提升</li>
+                <li>民宿 + 露营、乡村学农劳动科普实践基地</li>
+                <li>文旅团购代运营、整合营销与流量解决方案</li>
+                <li>农耕非遗、民俗红色文化的赓续传承</li>
+              </ul>
+              <div class="board-tags"><span class="tag">清远黄腾峡 AAAA 景区</span><span class="tag">佛山全域文旅规划</span><span class="tag">白鹅潭艺术中心</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 06 医·养 · 图片卡 ── -->
+    <section class="section" data-od-id="board-yiyang" id="yiyang">
+      <div class="container">
+        <header class="board-head">
+          <p class="eyebrow">板块 06 · 医·养</p>
+        </header>
+        <div class="board-panel">
+          <div class="media-frame"><img src="assets/img/b-yiyang.jpg" alt="智慧养老服务场景" loading="lazy" /></div>
+          <div class="board-panel-body">
+            <h2>健康产业平台与智慧养老,守护乡村民生</h2>
+            <p class="lead" style="margin: 16px 0 24px;">以专业评估与科技产品为支撑,构建社区康养、居家照护与智慧养老的一体化服务体系。</p>
+            <ul class="board-list">
+              <li>老年综合评估信息化系统与师资培训体系</li>
+              <li>5G 智慧养老平台、健康小雅居家机器人</li>
+              <li>社区康养、社区照护与医养结合示范点</li>
+              <li>特医食品、健康食品产业链服务</li>
+            </ul>
+            <div class="board-tags"><span class="tag">国家重点研发计划合作</span><span class="tag">中南大学 · 浙江大学</span><span class="tag">省人民医院老年评估系统</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── 服务能力:点亮时代文化传播 ── -->
+    <section class="section" data-od-id="services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">服务能力 · 广东点亮时代文化传播</p>
+          <h2>从内容传播到全案执行,一站式服务能力</h2>
+          <p class="lead">由广东点亮时代文化传播有限公司提供,覆盖媒体推广、农文旅策划、品牌提升、活动执行、视频制作与 AI 智能服务。</p>
+        </div>
+        <div class="grid-2">
+          <article class="service-panel" data-od-id="svc-media">
+            <h3><span class="svc-no">01</span>媒体宣传与推广</h3>
+            <ul class="service-list">
+              <li><span class="svc-name">电视专题栏目</span><p class="svc-desc">大湾区卫视《我爱返寻味特别节目》、广东经济科教频道等,策划 + 拍摄 + 主流电视频道播出</p></li>
+              <li><span class="svc-name">新闻通稿撰写与发布</span><p class="svc-desc">品牌新闻稿撰写,对接主流媒体平台发布</p></li>
+              <li><span class="svc-name">媒体矩阵宣发</span><p class="svc-desc">电视台 + 视频平台 + 社交媒体多渠道联动分发</p></li>
+              <li><span class="svc-name">媒体资源采购 / 代理</span><p class="svc-desc">电视台、户外大屏、门户网站的广告时段与版面资源</p></li>
+              <li><span class="svc-name">媒体邀约与采访对接</span><p class="svc-desc">活动媒体邀请、记者采访安排、采访提纲撰写</p></li>
+            </ul>
+          </article>
+          <article class="service-panel" data-od-id="svc-nongwenlv">
+            <h3><span class="svc-no">02</span>农文旅项目策划</h3>
+            <ul class="service-list">
+              <li><span class="svc-name">农文旅项目全域策划</span><p class="svc-desc">顶层设计、业态规划、运营建议(农业 + 文化 + 旅游融合)</p></li>
+              <li><span class="svc-name">乡村品牌视觉系统</span><p class="svc-desc">村镇 VI 设计、导视牌、宣传画册、文创周边</p></li>
+              <li><span class="svc-name">农特产品品牌包装设计</span><p class="svc-desc">产品 LOGO、包装设计、品牌故事撰写</p></li>
+              <li><span class="svc-name">农特产品推广视频</span><p class="svc-desc">宣传短片、原产地纪录片、电商带货短视频</p></li>
+              <li><span class="svc-name">文旅 IP 形象打造</span><p class="svc-desc">吉祥物设计、IP 故事体系、衍生品开发建议</p></li>
+              <li><span class="svc-name">乡村旅游线路策划</span><p class="svc-desc">线路规划、体验项目设计、配套服务建议</p></li>
+              <li><span class="svc-name">乡村节庆 IP 策划</span><p class="svc-desc">丰收节、采摘节、非遗文化等节庆活动全案</p></li>
+            </ul>
+          </article>
+          <article class="service-panel" data-od-id="svc-brand">
+            <h3><span class="svc-no">03</span>品牌策划与提升</h3>
+            <ul class="service-list">
+              <li><span class="svc-name">品牌诊断与定位</span><p class="svc-desc">品牌现状审计、核心价值提炼、差异化定位方案</p></li>
+              <li><span class="svc-name">LOGO / VI 视觉设计</span><p class="svc-desc">标志设计、标准色/字体规范、品牌视觉手册</p></li>
+              <li><span class="svc-name">品牌升级全案</span><p class="svc-desc">老品牌重塑:定位、视觉、传播策略一体化</p></li>
+              <li><span class="svc-name">品牌画册 / 宣传册设计</span><p class="svc-desc">企业画册策划、文案撰写、平面设计、印刷落地</p></li>
+              <li><span class="svc-name">整合营销传播方案</span><p class="svc-desc">线上 + 线下联动的品牌推广策划与执行</p></li>
+              <li><span class="svc-name">品牌年度顾问服务</span><p class="svc-desc">全年品牌策略指导 + 定期内容输出 + 传播执行</p></li>
+              <li><span class="svc-name">企业内刊 / 年报设计</span><p class="svc-desc">企业内刊策划编辑、年度报告设计制作</p></li>
+            </ul>
+          </article>
+          <article class="service-panel" data-od-id="svc-event">
+            <h3><span class="svc-no">04</span>活动策划执行</h3>
+            <ul class="service-list">
+              <li><span class="svc-name">新品发布会</span><p class="svc-desc">主题创意、舞美搭建、流程执行、媒体邀约全案</p></li>
+              <li><span class="svc-name">品牌招商 / 推介会</span><p class="svc-desc">场地选址、视觉包装、流程设计、客户邀约、现场执行</p></li>
+              <li><span class="svc-name">企业年会 / 答谢会</span><p class="svc-desc">主题策划、节目编排、场地布置、晚宴执行</p></li>
+              <li><span class="svc-name">文化节庆活动</span><p class="svc-desc">乡村文化节、民俗节庆等大型户外活动全案</p></li>
+              <li><span class="svc-name">赛事活动执行</span><p class="svc-desc">体育赛事、行业技能大赛的赛程策划与现场执行</p></li>
+              <li><span class="svc-name">论坛 / 峰会 / 研讨会</span><p class="svc-desc">嘉宾邀约、会场搭建、同声传译、直播录播</p></li>
+              <li><span class="svc-name">会展搭建</span><p class="svc-desc">展位设计、搭建施工、现场运营与招商</p></li>
+              <li><span class="svc-name">活动直播服务</span><p class="svc-desc">单/多机位直播,含推流、导播、录制</p></li>
+              <li><span class="svc-name">活动摄像服务</span><p class="svc-desc">现场照片直播、精修图片交付、活动花絮视频</p></li>
+            </ul>
+          </article>
+          <article class="service-panel" data-od-id="svc-video">
+            <h3><span class="svc-no">05</span>视频拍摄制作</h3>
+            <ul class="service-list">
+              <li><span class="svc-name">企业形象宣传片</span><p class="svc-desc">3–5 分钟品牌片,含脚本、拍摄、后期、配音</p></li>
+              <li><span class="svc-name">招商 / 项目推介片</span><p class="svc-desc">面向投资者的项目介绍,侧重数据与前景呈现</p></li>
+              <li><span class="svc-name">产品宣传短视频</span><p class="svc-desc">15 / 30 / 60 秒多版本,适配抖音、视频号、电商详情页</p></li>
+              <li><span class="svc-name">纪录片拍摄</span><p class="svc-desc">人文纪录片、企业创业史、非遗传承专题片</p></li>
+              <li><span class="svc-name">微电影 / 剧情短片</span><p class="svc-desc">品牌故事微电影,剧情化表达品牌理念</p></li>
+              <li><span class="svc-name">短视频内容代运营</span><p class="svc-desc">账号定位 + 脚本策划 + 拍摄剪辑 + 定期更新</p></li>
+              <li><span class="svc-name">直播录制与剪辑</span><p class="svc-desc">直播全程录制 + 精彩片段剪辑 + 字幕包装</p></li>
+              <li><span class="svc-name">后期制作单项</span><p class="svc-desc">独立承接剪辑、调色、特效包装、配音配乐等环节</p></li>
+              <li><span class="svc-name">航拍服务</span><p class="svc-desc">无人机航拍:建筑、景区、地产、大型活动俯瞰</p></li>
+            </ul>
+          </article>
+          <article class="service-panel" data-od-id="svc-ai">
+            <h3><span class="svc-no">06</span>AI 智能服务</h3>
+            <ul class="service-list">
+              <li><span class="svc-name">入门获客包</span><p class="svc-desc">AI 官网 + 基础品牌视觉 + 智能客服 + 短视频</p></li>
+              <li><span class="svc-name">成长营销包</span><p class="svc-desc">品牌 VI + AI 官网 + 智能客服 + 社媒内容矩阵 + SEO 基础</p></li>
+              <li><span class="svc-name">效率升级包</span><p class="svc-desc">AI 智能客服 + 内部知识库 + 自动化流程 + 数据看板</p></li>
+              <li><span class="svc-name">深度陪跑包</span><p class="svc-desc">品牌全案 + 官网/小程序 + AI 销售助手 + 内容营销 + 月度复盘</p></li>
+            </ul>
+          </article>
+        </div>
+        <p class="form-note" style="margin-top: 32px; text-align: center;">以上服务方案与执行周期均按客户实际需求定制,欢迎咨询洽谈。</p>
+      </div>
+    </section>
+
+    <section class="section cta-strip" data-od-id="cta-strip">
+      <div class="container">
+        <h2>告诉我们您的需求,我们提供整体解决方案</h2>
+        <p class="lead">六大板块可单独合作,也可整体协同规划。</p>
+        <a class="btn btn-primary btn-xl" href="contact.html">发起合作咨询</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pagefoot" data-od-id="footer">
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/logo-lockup.svg" alt="点亮乡野" /></a>
+          <p style="margin: 16px 0 0; max-width: 30ch; line-height: 1.7;">党建赋能 · 科技兴农。统筹农、商、文、旅、医养产业,助力乡村振兴。</p>
+        </div>
+        <div>
+          <h4>快捷导航</h4>
+          <ul>
+            <li><a href="about.html">关于我们</a></li>
+            <li><a href="business.html">业务板块</a></li>
+            <li><a href="cases.html">代表案例</a></li>
+            <li><a href="team.html">核心团队</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>业务板块</h4>
+          <ul>
+            <li><a href="business.html#rongmeiti">融媒体</a></li>
+            <li><a href="business.html#chanrong">产融</a></li>
+            <li><a href="business.html#pinpai">品牌</a></li>
+            <li><a href="business.html#nongshang">农商</a></li>
+            <li><a href="business.html#wenlu">文旅</a></li>
+            <li><a href="business.html#yiyang">医·养</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>联系我们</h4>
+          <ul>
+            <li>点亮乡野(广东)产业发展有限公司</li>
+            <li>广东点亮时代文化传播有限公司</li>
+            <li>广东有心健康管理科技有限公司</li>
+            <li><a href="contact.html">商务合作:前往联系页留言 →</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 点亮乡野(广东)产业发展有限公司 · 版权所有</span>
+        <span class="meta">本网站为设计原型 · 内容源自公司介绍资料</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelector('.nav-toggle').addEventListener('click', function () {
+      var nav = document.querySelector('.topnav nav');
+      var open = nav.classList.toggle('open');
+      this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  </script>
+</body>
+</html>
